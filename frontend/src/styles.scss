@@ -1,4 +1,123 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+// ---------------------------------------------------------------------------
+// Fundo theme - minimal, monochrome UI chrome; color is reserved for meaning
+// (a loan's active/paid state), not decoration. One neutral ink scale drives
+// every button/focus/border in the app; the only hues that appear anywhere
+// are the small functional status indicators and error text.
+// ---------------------------------------------------------------------------
+
+$fundo-ink: (
+  50: #fafafa,
+  100: #f2f2f1,
+  200: #e7e7e5,
+  300: #d4d4d1,
+  400: #a8a8a5,
+  500: #6b6b6f,
+  600: #45454a,
+  700: #2a2a2e,
+  800: #17171a,
+  900: #0e0e10,
+  A100: #f5f5f4,
+  A200: #c7c7c4,
+  A400: #75757a,
+  A700: #1a1a1c,
+  contrast: (
+    50: rgba(#0e0e10, 0.87),
+    100: rgba(#0e0e10, 0.87),
+    200: rgba(#0e0e10, 0.87),
+    300: rgba(#0e0e10, 0.87),
+    400: rgba(#0e0e10, 0.87),
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: rgba(#0e0e10, 0.87),
+    A200: rgba(#0e0e10, 0.87),
+    A400: #ffffff,
+    A700: #ffffff,
+  ),
+);
+
+$fundo-red: (
+  50: #fef2f2,
+  100: #fee2e2,
+  200: #fecaca,
+  300: #fca5a5,
+  400: #f87171,
+  500: #ef4444,
+  600: #dc2626,
+  700: #b91c1c,
+  800: #991b1b,
+  900: #7f1d1d,
+  A100: #ff9b9b,
+  A200: #ff6b6b,
+  A400: #ff3b3b,
+  A700: #e60000,
+  contrast: (
+    50: rgba(#0e0e10, 0.87),
+    100: rgba(#0e0e10, 0.87),
+    200: rgba(#0e0e10, 0.87),
+    300: #ffffff,
+    400: #ffffff,
+    500: #ffffff,
+    600: #ffffff,
+    700: #ffffff,
+    800: #ffffff,
+    900: #ffffff,
+    A100: rgba(#0e0e10, 0.87),
+    A200: #ffffff,
+    A400: #ffffff,
+    A700: #ffffff,
+  ),
+);
+
+$fundo-primary: mat.m2-define-palette($fundo-ink, 900, 200, 700);
+$fundo-accent: mat.m2-define-palette($fundo-ink, 900, 200, 700);
+$fundo-warn: mat.m2-define-palette($fundo-red, 600, 300, 800);
+
+$fundo-typography: mat.m2-define-typography-config(
+  $font-family: '"IBM Plex Sans", sans-serif',
+);
+
+$fundo-theme: mat.m2-define-light-theme(
+  (
+    color: (
+      primary: $fundo-primary,
+      accent: $fundo-accent,
+      warn: $fundo-warn,
+    ),
+    typography: $fundo-typography,
+    density: 0,
+  )
+);
+
+@include mat.core();
+@include mat.all-component-themes($fundo-theme);
+
+// ---------------------------------------------------------------------------
+// Design tokens
+// ---------------------------------------------------------------------------
+
+:root {
+  --fundo-bg: #ffffff;
+  --fundo-surface: #ffffff;
+  --fundo-surface-muted: #fafafa;
+  --fundo-ink: #0e0e10;
+  --fundo-ink-muted: #6b6b6f;
+  --fundo-ink-faint: #a8a8a5;
+  --fundo-rule: #e7e7e5;
+  --fundo-rule-strong: #d4d4d1;
+  --fundo-positive: #16a34a;
+  --fundo-negative: #dc2626;
+
+  --font-sans: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+}
 
 html,
 body {
@@ -7,5 +126,37 @@ body {
 
 body {
   margin: 0;
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-sans);
+  background: var(--fundo-bg);
+  color: var(--fundo-ink);
+}
+
+// Tabular, right-aligned money figures - the one typographic signature
+// applied everywhere a currency amount is displayed, so columns of numbers
+// line up cleanly instead of each digit taking a different width.
+.figure {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+// Flat, hairline-bordered surfaces instead of Material's default drop
+// shadows - quiet chrome, no elevation noise.
+.mat-mdc-card {
+  box-shadow: none !important;
+  border: 1px solid var(--fundo-rule);
+  border-radius: var(--radius-md) !important;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  border-radius: var(--radius-md) !important;
+  box-shadow:
+    0 1px 2px rgba(14, 14, 16, 0.04),
+    0 8px 24px rgba(14, 14, 16, 0.08) !important;
+}
+
+.mat-mdc-snack-bar-container {
+  --mdc-snackbar-container-color: var(--fundo-ink);
+  --mdc-snackbar-supporting-text-color: #ffffff;
+  --mat-snack-bar-button-color: #ffffff;
 }

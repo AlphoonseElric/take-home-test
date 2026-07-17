@@ -1,32 +1,42 @@
-.loans {
+.app-toolbar {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 20px;
-
-  &--container {
-    width: 60%;
-  }
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 60px;
+  background: var(--fundo-surface);
+  color: var(--fundo-ink);
+  border-bottom: 1px solid var(--fundo-rule);
+  box-shadow: none;
 }
 
-.mdc-data-table {
-  &__table {
-    margin-top: 20px;
-    border: 1px solid #dee5ed;
-    border-radius: 4px;
-  }
-
-  &__header-cell {
-    color: #7b8187;
-  }
+.app-toolbar__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
 }
 
-@media (max-width: 992px) {
-  .loans {
-    &--container {
-      width: 100%;
-    }
-  }
+.app-toolbar__mark {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app-toolbar__tagline {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--fundo-ink-faint);
+}
+
+.app-toolbar__spacer {
+  flex: 1 1 auto;
+}
+
+.app-toolbar__email {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--fundo-ink-muted);
 }
