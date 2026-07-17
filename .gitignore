@@ -1,6 +1,7 @@
 # --- .NET ---
 bin/
 obj/
+TestResults/
 *.exe
 *.dll
 *.pdb
@@ -44,14 +45,15 @@ project.assets.json
 *.pfx
 *.p12
 
-# Entity Framework Migrations
-migrations/
+# Machine-local dev tooling (e.g. a .NET 6 SDK wrapper for machines that only
+# have newer SDKs installed) - not part of the deliverable, paths are local-only.
+backend/scripts/
 
 # --- ANGULAR / TypeScript ---
 node_modules/
 dist/
 coverage/
-package-lock.json
+# package-lock.json is intentionally committed for reproducible `npm ci` installs.
 yarn.lock
 pnpm-lock.yaml
 .npmrc

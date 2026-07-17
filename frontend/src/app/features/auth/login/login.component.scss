@@ -1,0 +1,55 @@
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+  box-sizing: border-box;
+  background: var(--fundo-bg);
+}
+
+.login__card {
+  width: 100%;
+  max-width: 360px;
+  padding: 8px 4px 4px;
+}
+
+.login__header {
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.login__mark {
+  font-family: var(--font-sans);
+  font-size: 1.375rem !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fundo-ink);
+}
+
+.login__tagline {
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+  font-weight: 400;
+  color: var(--fundo-ink-faint) !important;
+  margin-top: 0.25rem !important;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.login__error {
+  color: var(--fundo-negative);
+  font-size: 0.875rem;
+  margin: 0 0 0.5rem;
+}
+
+.login__submit {
+  margin-top: 0.5rem;
+  min-height: 40px;
+}

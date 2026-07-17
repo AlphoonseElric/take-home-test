@@ -1,33 +1,15 @@
-<main class="loans">
-  <section class="loans--container">
-    <h1>Loan Management</h1>
-    <table mat-table [dataSource]="loans" class="mat-elevation-z8">
-      <ng-container matColumnDef="loanAmount">
-        <th mat-header-cell *matHeaderCellDef>Loan Amount</th>
-        <td mat-cell *matCellDef="let element">
-          {{ element.loanAmount | currency }}
-        </td>
-      </ng-container>
+<mat-toolbar class="app-toolbar">
+  <span class="app-toolbar__brand">
+    <span class="app-toolbar__mark">Fundo</span>
+    <span class="app-toolbar__tagline">Loan Ledger</span>
+  </span>
+  <span class="app-toolbar__spacer"></span>
+  @if (isAuthenticated()) {
+    <span class="app-toolbar__email">{{ user()?.email }}</span>
+    <button mat-icon-button type="button" (click)="logout()" aria-label="Sign out" title="Sign out">
+      <mat-icon>logout</mat-icon>
+    </button>
+  }
+</mat-toolbar>
 
-      <ng-container matColumnDef="currentBalance">
-        <th mat-header-cell *matHeaderCellDef>Current Balance</th>
-        <td mat-cell *matCellDef="let element">
-          {{ element.currentBalance | currency }}
-        </td>
-      </ng-container>
-
-      <ng-container matColumnDef="applicant">
-        <th mat-header-cell *matHeaderCellDef>Applicant</th>
-        <td mat-cell *matCellDef="let element">{{ element.applicant }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="status">
-        <th mat-header-cell *matHeaderCellDef>Status</th>
-        <td mat-cell *matCellDef="let element">{{ element.status }}</td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-    </table>
-  </section>
-</main>
+<router-outlet />

@@ -1,0 +1,42 @@
+<h2 mat-dialog-title class="dialog-title">New loan</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="create-loan-dialog__form" novalidate>
+    <mat-form-field appearance="outline">
+      <mat-label>Applicant name</mat-label>
+      <input matInput formControlName="applicantName" maxlength="200" />
+      @if (form.controls.applicantName.invalid && form.controls.applicantName.touched) {
+        <mat-error>Applicant name is required.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Loan amount</mat-label>
+      <input matInput type="number" formControlName="amount" step="0.01" min="0.01" />
+      @if (form.controls.amount.invalid && form.controls.amount.touched) {
+        <mat-error>Amount must be greater than zero.</mat-error>
+      }
+    </mat-form-field>
+
+    @if (errorMessage()) {
+      <p class="create-loan-dialog__error" role="alert">{{ errorMessage() }}</p>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()" [disabled]="isSubmitting()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    (click)="submit()"
+    [disabled]="isSubmitting()"
+  >
+    @if (isSubmitting()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      Create
+    }
+  </button>
+</mat-dialog-actions>

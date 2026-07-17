@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/.idea/
+**/*.user
+scripts/
+.config/
+Fundo.Services.Tests/
+**/TestResults/
