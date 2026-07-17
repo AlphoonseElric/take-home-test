@@ -28,8 +28,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\Fundo.Applications.WebApi\Fundo.Applications.WebApi.csproj" />
-		<ProjectReference Include="..\Fundo.Domain\Fundo.Domain.csproj" />
-		<ProjectReference Include="..\Fundo.Application\Fundo.Application.csproj" />
 		<ProjectReference Include="..\Fundo.Infrastructure\Fundo.Infrastructure.csproj" />
 	</ItemGroup>
 
