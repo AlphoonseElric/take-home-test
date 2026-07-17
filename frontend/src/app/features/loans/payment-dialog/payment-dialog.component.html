@@ -1,0 +1,54 @@
+<h2 mat-dialog-title class="dialog-title">Make a payment</h2>
+
+<mat-dialog-content>
+  <p class="payment-dialog__summary">
+    {{ data.loan.applicantName }} — current balance:
+    <strong class="figure">{{ data.loan.currentBalance | currency }}</strong>
+  </p>
+
+  <form [formGroup]="form" class="payment-dialog__form" novalidate>
+    <mat-form-field appearance="outline">
+      <mat-label>Payment amount</mat-label>
+      <input
+        matInput
+        type="number"
+        formControlName="amount"
+        step="0.01"
+        min="0.01"
+        [max]="data.loan.currentBalance"
+      />
+      @if (form.controls.amount.invalid && form.controls.amount.touched) {
+        <mat-error>
+          @if (form.controls.amount.hasError('required')) {
+            Amount is required.
+          } @else if (form.controls.amount.hasError('min')) {
+            Amount must be greater than zero.
+          } @else if (form.controls.amount.hasError('max')) {
+            Amount cannot exceed the current balance.
+          }
+        </mat-error>
+      }
+    </mat-form-field>
+
+    @if (errorMessage()) {
+      <p class="payment-dialog__error" role="alert">{{ errorMessage() }}</p>
+    }
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()" [disabled]="isSubmitting()">Cancel</button>
+  <button
+    mat-flat-button
+    color="primary"
+    type="button"
+    (click)="submit()"
+    [disabled]="isSubmitting()"
+  >
+    @if (isSubmitting()) {
+      <mat-spinner diameter="20" />
+    } @else {
+      Pay
+    }
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,131 @@
+.loans {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.loans__container {
+  width: 80%;
+  max-width: 1100px;
+}
+
+.loans__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.5rem;
+
+  h1 {
+    margin: 0.125rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fundo-ink);
+  }
+}
+
+.loans__eyebrow {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--fundo-ink-faint);
+}
+
+.loans__filters {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0 0 1.25rem;
+}
+
+.loans__filter {
+  flex: 1 1 220px;
+  min-width: 200px;
+}
+
+.loans__state {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--fundo-ink-muted);
+  border: 1px solid var(--fundo-rule);
+  border-radius: var(--radius-md);
+}
+
+.loans__table-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--fundo-rule);
+  border-radius: var(--radius-md);
+}
+
+.loans__table {
+  width: 100%;
+  min-width: 640px;
+  background: transparent;
+
+  .mat-mdc-header-row,
+  .mat-mdc-row {
+    background: transparent;
+  }
+
+  .mat-mdc-header-row {
+    border-bottom: 1px solid var(--fundo-rule);
+  }
+
+  .mat-mdc-row {
+    border-bottom: 1px solid var(--fundo-rule);
+    transition: background-color 120ms ease;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: var(--fundo-surface-muted);
+    }
+  }
+
+  th.mat-mdc-header-cell {
+    color: var(--fundo-ink-faint);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: none;
+    padding-left: 20px;
+  }
+
+  td.mat-mdc-cell {
+    color: var(--fundo-ink);
+    font-family: var(--font-sans);
+    border: none;
+    padding-left: 20px;
+  }
+
+  th.mat-mdc-header-cell:first-of-type,
+  td.mat-mdc-cell:first-of-type {
+    padding-left: 24px;
+  }
+
+  .mat-column-amount,
+  .mat-column-currentBalance {
+    text-align: right;
+    font-size: 0.9375rem;
+  }
+
+  .mat-column-actions {
+    text-align: right;
+    width: 1%;
+    white-space: nowrap;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 992px) {
+  .loans__container {
+    width: 100%;
+  }
+}

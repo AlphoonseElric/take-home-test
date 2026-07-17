@@ -1,0 +1,34 @@
+// A quiet, monochrome-first indicator: a small dot plus text, not a colored
+// pill competing with the rest of the row. Color only carries meaning -
+// green for open, nothing else is ever tinted.
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fundo-ink);
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--fundo-positive);
+    flex: none;
+  }
+}
+
+// Paid: settled, so it recedes rather than announces itself - muted text and
+// a hollow dot instead of a colored fill.
+.chip--paid {
+  color: var(--fundo-ink-faint);
+
+  &::before {
+    background: transparent;
+    border: 1.5px solid var(--fundo-ink-faint);
+    width: 4.5px;
+    height: 4.5px;
+  }
+}

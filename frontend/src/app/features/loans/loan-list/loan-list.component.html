@@ -1,0 +1,96 @@
+<main class="loans">
+  <section class="loans__container">
+    <header class="loans__header">
+      <div>
+        <p class="loans__eyebrow">Ledger</p>
+        <h1>Loan Management</h1>
+      </div>
+      <button mat-flat-button color="primary" type="button" (click)="openCreateDialog()">
+        <mat-icon>add</mat-icon>
+        New loan
+      </button>
+    </header>
+
+    <div class="loans__filters">
+      <mat-form-field appearance="outline" class="loans__filter">
+        <mat-label>Search by applicant</mat-label>
+        <input matInput [formControl]="applicantNameControl" placeholder="e.g. Maria Silva" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="loans__filter">
+        <mat-label>Status</mat-label>
+        <mat-select [value]="status()" (selectionChange)="onStatusChange($event.value)">
+          <mat-option value="">All</mat-option>
+          <mat-option value="active">Active</mat-option>
+          <mat-option value="paid">Paid</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (loading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+
+    @if (errorMessage(); as message) {
+      <div class="loans__state" role="alert">
+        <p>{{ message }}</p>
+        <button mat-stroked-button type="button" (click)="reload()">Retry</button>
+      </div>
+    } @else if (!loading() && loans().length === 0) {
+      <div class="loans__state">
+        <p>No loans found.</p>
+      </div>
+    } @else {
+      <div class="loans__table-wrapper">
+        <table mat-table [dataSource]="loans()" class="loans__table">
+          <ng-container matColumnDef="amount">
+            <th mat-header-cell *matHeaderCellDef>Loan Amount</th>
+            <td mat-cell *matCellDef="let loan" class="figure">{{ loan.amount | currency }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="currentBalance">
+            <th mat-header-cell *matHeaderCellDef>Current Balance</th>
+            <td mat-cell *matCellDef="let loan" class="figure">
+              {{ loan.currentBalance | currency }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="applicantName">
+            <th mat-header-cell *matHeaderCellDef>Applicant</th>
+            <td mat-cell *matCellDef="let loan">{{ loan.applicantName }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let loan"><app-loan-status-chip [status]="loan.status" /></td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let loan">
+              <button
+                mat-stroked-button
+                type="button"
+                [disabled]="loan.status === 'paid'"
+                (click)="openPaymentDialog(loan)"
+              >
+                Make payment
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+
+        <mat-paginator
+          [length]="totalCount()"
+          [pageIndex]="pageIndex()"
+          [pageSize]="pageSize()"
+          [pageSizeOptions]="pageSizeOptions"
+          (page)="onPageChange($event)"
+        />
+      </div>
+    }
+  </section>
+</main>

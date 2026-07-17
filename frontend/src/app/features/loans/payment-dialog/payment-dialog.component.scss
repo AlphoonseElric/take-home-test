@@ -1,0 +1,24 @@
+.dialog-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.payment-dialog__summary {
+  margin-top: 0;
+  color: var(--fundo-ink-muted);
+}
+
+.payment-dialog__form {
+  display: flex;
+  flex-direction: column;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.payment-dialog__error {
+  color: var(--fundo-negative);
+  font-size: 0.875rem;
+  margin: 0;
+}
