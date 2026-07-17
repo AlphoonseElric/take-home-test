@@ -3,9 +3,7 @@
 A **.NET Core (C#) backend** exposing a RESTful API for loan management, and a
 **basic Angular frontend** consuming it.
 
-Full design rationale lives in [`docs/plan-backend.md`](docs/plan-backend.md) and
-[`docs/plan-frontend.md`](docs/plan-frontend.md), written up front before implementation.
-Setup instructions and per-side decisions/trade-offs are in
+Setup instructions and per-side design rationale, decisions and trade-offs are in
 [`backend/README.md`](backend/README.md) and [`frontend/README.md`](frontend/README.md).
 
 ### Quick start (whole stack)

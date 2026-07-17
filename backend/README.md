@@ -2,8 +2,7 @@
 
 .NET 6 / C# backend for the Loan Management take-home test, built with Clean Architecture,
 JWT authentication, EF Core + SQL Server, and a full test pyramid (unit, integration,
-architecture). See [`docs/plan-backend.md`](../docs/plan-backend.md) at the repo root for the
-full design rationale — this README covers how to run it and the key decisions.
+architecture). This README covers how to run it and the key decisions.
 
 ## Quick start
 

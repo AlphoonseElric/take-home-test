@@ -1,8 +1,7 @@
 # Fundo — Loan Management Frontend
 
 Angular 19 (standalone components, signals) frontend for the Loan Management take-home test.
-See [`docs/plan-frontend.md`](../docs/plan-frontend.md) at the repo root for the full design
-rationale — this README covers how to run it and the key decisions.
+This README covers how to run it and the key decisions.
 
 ## Quick start
 
